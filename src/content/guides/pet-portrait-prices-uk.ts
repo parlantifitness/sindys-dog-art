@@ -109,7 +109,7 @@ export const guide: Guide = {
     {
       question: "Does Sindy offer digital portraits or prints?",
       answer:
-        "No. Sindy paints exclusively in oils, by hand, from your photos. Every portrait is an original piece.",
+        "No. Sindy paints exclusively in oils, by hand, from your photos. Every portrait is an original piece. See our guide to [hand-painted vs AI dog portraits](/guides/hand-painted-vs-ai-dog-portraits) for more on the difference.",
     },
     {
       question: "Does Sindy's pricing change for a second or third dog?",

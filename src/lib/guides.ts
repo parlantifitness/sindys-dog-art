@@ -4,6 +4,7 @@ import { guide as copingWithLoss } from "@/content/guides/coping-with-loss";
 import { guide as cost } from "@/content/guides/cost";
 import { guide as customisingPortrait } from "@/content/guides/customising-your-portrait";
 import { guide as giftIdeas } from "@/content/guides/gift-ideas";
+import { guide as handPaintedVsAi } from "@/content/guides/hand-painted-vs-ai-portraits";
 import { guide as howToCommission } from "@/content/guides/how-to-commission";
 import { guide as memorialIdeas } from "@/content/guides/memorial-ideas";
 import { guide as multiDogs } from "@/content/guides/photographing-multiple-dogs";
@@ -23,6 +24,7 @@ export const GUIDES: Guide[] = [
   copingWithLoss,
   customisingPortrait,
   petPortraitPricesUk,
+  handPaintedVsAi,
 ];
 
 export function getGuide(slug: string): Guide | undefined {
@@ -52,7 +54,11 @@ export const GUIDE_TOPICS: GuideTopic[] = [
     id: "prices",
     title: "Prices and what affects them",
     blurb: "What a hand-painted portrait costs, and how it compares across the UK.",
-    slugs: ["how-much-does-a-custom-oil-dog-portrait-cost", "pet-portrait-prices-uk"],
+    slugs: [
+      "how-much-does-a-custom-oil-dog-portrait-cost",
+      "pet-portrait-prices-uk",
+      "hand-painted-vs-ai-dog-portraits",
+    ],
   },
   {
     id: "photos",

@@ -1,3 +1,5 @@
+import { RichText } from "./RichText";
+
 interface Faq {
   question: string;
   answer: string;
@@ -18,7 +20,7 @@ export function FaqList({ faqs }: { faqs: readonly Faq[] }) {
               +
             </span>
           </summary>
-          <p className="pb-6 text-ink-soft">{faq.answer}</p>
+          <p className="pb-6 text-ink-soft"><RichText text={faq.answer} /></p>
         </details>
       ))}
     </div>

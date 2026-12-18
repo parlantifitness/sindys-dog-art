@@ -135,13 +135,18 @@ export function imageGallerySchema(items: GalleryItem[]) {
   };
 }
 
+/** Drops the [label](/path) and **bold** markup used in on-page copy. */
+function plainText(text: string): string {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1");
+}
+
 export function faqSchema(items: { question: string; answer: string }[]) {
   return {
     "@type": "FAQPage",
     mainEntity: items.map((f) => ({
       "@type": "Question",
       name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
+      acceptedAnswer: { "@type": "Answer", text: plainText(f.answer) },
     })),
   };
 }
