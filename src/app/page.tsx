@@ -20,18 +20,24 @@ const OCCASIONS: {
   title: string;
   text: string;
   cta: string;
+  pageHref: string;
+  pageCta: string;
 }[] = [
   {
     id: "memorial",
     title: "A tribute to a dog you love",
     text: "A memorial portrait keeps their face, their warmth and their little quirks close, painted by hand from the photos you treasure most.",
     cta: "See memorial portraits",
+    pageHref: "/memorial-dog-portraits",
+    pageCta: "About memorial portraits",
   },
   {
     id: "gift",
     title: "A gift they’ll never forget",
     text: "Birthdays, Christmas, anniversaries or a new arrival: a hand-painted portrait of their dog is a present no one else will ever give.",
     cta: "See gift portraits",
+    pageHref: "/gift-dog-portraits",
+    pageCta: "About dog portrait gifts",
   },
 ];
 
@@ -86,15 +92,40 @@ export default function HomePage() {
                 <p className="mx-auto mt-4 max-w-md text-ink-soft">
                   {occasion.text}
                 </p>
-                <Link
-                  href={`/gallery#${occasion.id}`}
-                  className="mt-6 inline-block border-b border-ink pb-0.5 text-sm uppercase tracking-[0.16em] hover:border-sage-deep hover:text-sage-deep"
-                >
-                  {occasion.cta}
-                </Link>
+                <div className="mt-6 flex flex-col items-center gap-3">
+                  <Link
+                    href={`/gallery#${occasion.id}`}
+                    className="inline-block border-b border-ink pb-0.5 text-sm uppercase tracking-[0.16em] hover:border-sage-deep hover:text-sage-deep"
+                  >
+                    {occasion.cta}
+                  </Link>
+                  <Link
+                    href={occasion.pageHref}
+                    className="text-sm text-ink-soft underline decoration-sage underline-offset-4 hover:text-sage-deep"
+                  >
+                    {occasion.pageCta}
+                  </Link>
+                </div>
               </article>
             ))}
           </div>
+          <p className="mt-8 text-center text-ink-soft">
+            Two or more dogs?{" "}
+            <Link
+              href="/multi-pet-dog-portraits"
+              className="underline decoration-sage underline-offset-4 hover:text-sage-deep"
+            >
+              See multi-pet portraits
+            </Link>
+            , or check our{" "}
+            <Link
+              href="/pricing"
+              className="underline decoration-sage underline-offset-4 hover:text-sage-deep"
+            >
+              prices
+            </Link>
+            .
+          </p>
         </Container>
       </section>
 

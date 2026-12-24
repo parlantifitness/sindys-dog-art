@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 import { COMMISSION_HREF, COMMISSION_LABEL } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Memorial Dog Portraits",
+  title: "Memorial Dog Portraits, Painted in Oil",
   description: `Hand-painted oil memorial portraits of a dog who has passed, painted from your photos by Sindy. Prices from ${formatPrice(LOWEST_PRICE)}, UK shipping.`,
   path: "/memorial-dog-portraits",
 });

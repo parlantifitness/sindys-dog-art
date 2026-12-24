@@ -84,7 +84,7 @@ export const guide: Guide = {
         p(`Sindy paints in four sizes. ${PRICE_NOTE}`),
         ul(...sizeBullets()),
         p(
-          "Think about where the portrait will hang or sit, and whether you want a keepsake or a centrepiece. If you are not sure, say so in your enquiry and Sindy will talk it through. For the full price breakdown, see [how much a custom oil dog portrait costs](/guides/how-much-does-a-custom-oil-dog-portrait-cost)."
+          "Think about where the portrait will hang or sit, and whether you want a keepsake or a centrepiece. If you are not sure, say so in your enquiry and Sindy will talk it through. For prices at a glance, see our [pricing page](/pricing), or for the full breakdown, [how much a custom oil dog portrait costs](/guides/how-much-does-a-custom-oil-dog-portrait-cost)."
         ),
       ],
     },

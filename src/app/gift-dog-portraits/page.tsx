@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 import { COMMISSION_HREF, COMMISSION_LABEL } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Dog Portrait Gifts",
+  title: "Dog Portrait Gift: Hand-Painted in Oil",
   description: `A hand-painted oil portrait of a dog makes a one-of-a-kind gift. Prices from ${formatPrice(LOWEST_PRICE)}, painted from your photos, UK shipping.`,
   path: "/gift-dog-portraits",
 });

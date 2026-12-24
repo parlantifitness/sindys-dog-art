@@ -17,6 +17,12 @@ export const metadata = pageMetadata({
   image: "/og/og-gallery.jpg",
 });
 
+const CATEGORY_PAGES = {
+  memorial: { href: "/memorial-dog-portraits", label: "About memorial portraits" },
+  gift: { href: "/gift-dog-portraits", label: "About dog portrait gifts" },
+  "multi-pet": { href: "/multi-pet-dog-portraits", label: "About multi-pet portraits" },
+} as const;
+
 export default function GalleryPage() {
   const items = getGalleryItems();
   const categories = CATEGORIES.filter((category) =>
@@ -62,8 +68,16 @@ export default function GalleryPage() {
             >
               {category.label}
             </h2>
-            <p className="mx-auto mb-10 mt-3 max-w-2xl text-center text-ink-soft">
+            <p className="mx-auto mt-3 max-w-2xl text-center text-ink-soft">
               {category.intro}
+            </p>
+            <p className="mb-10 mt-3 text-center">
+              <Link
+                href={CATEGORY_PAGES[category.id].href}
+                className="text-sm underline decoration-sage underline-offset-4 hover:text-sage-deep"
+              >
+                {CATEGORY_PAGES[category.id].label}
+              </Link>
             </p>
             <ul className="columns-2 gap-x-4 md:columns-3 lg:columns-4 lg:gap-x-6">
               {items

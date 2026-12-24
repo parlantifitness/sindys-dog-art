@@ -51,6 +51,7 @@ export const guide: Guide = {
       blocks: [
         p("Every portrait is hand-painted in oils from your photos. Here are the four sizes and their from-prices."),
         pricing,
+        p("You can also see these prices, what is included and how payment works on our [pricing page](/pricing)."),
       ],
     },
     {

@@ -5,11 +5,13 @@ import { FaqList } from "@/components/FaqList";
 import { BreadcrumbJsonLd, JsonLdGraph } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { PricingGrid } from "@/components/PricingTable";
+import { MARKET_PRICES, formatPrice } from "@/lib/pricing";
 import { FAQ_GROUPS } from "@/lib/faq";
 import {
   FINAL_PAYMENT,
   PAYMENT_SPLIT,
   REVISIONS,
+  LOWEST_PRICE,
   RUSH_NOTE,
   SHIPPING,
   priceSummary,
@@ -17,10 +19,11 @@ import {
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { COMMISSION_HREF, COMMISSION_LABEL } from "@/lib/site";
+import { MAX_PHOTOS } from "@/lib/commission";
 
 export const metadata = pageMetadata({
-  title: "Dog Portrait Prices & Sizes",
-  description: `Prices for a custom hand-painted oil dog portrait, from ${priceSummary()}. See what's included, how the deposit works, and expedited turnaround.`,
+  title: `Pet Portrait Prices UK, from ${formatPrice(LOWEST_PRICE)}`,
+  description: `Hand-painted oil dog portraits from ${priceSummary()}. Painted from your photos, with a sketch approved before painting. See what's included, how payment works and how this compares across the UK.`,
   path: "/pricing",
 });
 
@@ -40,6 +43,32 @@ export default function PricingPage() {
       <Container narrow className="py-16">
         <PricingGrid />
 
+        <section className="mt-14" aria-labelledby="from-photos-heading">
+          <h2 id="from-photos-heading" className="mb-3 text-4xl font-semibold">
+            Portraits painted from your photos
+          </h2>
+          <p className="text-ink-soft">
+            Every portrait is painted from the photos you send, so you don&apos;t
+            need a professional photograph. The enquiry form takes up to{" "}
+            {MAX_PHOTOS} photos, and Sindy will tell you if she needs a better
+            one. Our guide to the{" "}
+            <Link
+              href="/guides/best-photos-for-a-dog-portrait"
+              className="underline decoration-sage underline-offset-4 hover:text-sage-deep"
+            >
+              best photos for a dog portrait
+            </Link>{" "}
+            shows what to look for, and{" "}
+            <Link
+              href="/guides/how-to-commission-a-dog-portrait-from-a-photo"
+              className="underline decoration-sage underline-offset-4 hover:text-sage-deep"
+            >
+              how to commission a portrait from a photo
+            </Link>{" "}
+            walks through the whole process.
+          </p>
+        </section>
+
         <section className="mt-14" aria-labelledby="included-heading">
           <h2 id="included-heading" className="mb-4 text-4xl font-semibold">
             What&apos;s included
@@ -50,6 +79,52 @@ export default function PricingPage() {
             <li>{PAYMENT_SPLIT} {FINAL_PAYMENT}</li>
           </ul>
           <p className="mt-4 text-ink-soft">{SHIPPING}</p>
+        </section>
+
+        <section className="mt-12" aria-labelledby="compare-heading">
+          <h2 id="compare-heading" className="mb-3 text-4xl font-semibold">
+            How this compares across the UK
+          </h2>
+          <p className="mb-5 text-ink-soft">
+            &ldquo;Pet portrait&rdquo; covers very different kinds of artwork, which is why prices
+            vary so much. These are general UK market ranges, not quotes from any
+            particular artist.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-sm">
+              <caption className="sr-only">Typical UK pet portrait prices by type</caption>
+              <thead>
+                <tr className="border-b border-line text-xs uppercase tracking-[0.16em] text-sage-deep">
+                  <th scope="col" className="py-3 pr-4 font-medium">Type</th>
+                  <th scope="col" className="py-3 pr-4 font-medium">Typical UK price</th>
+                  <th scope="col" className="py-3 font-medium">What you get</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line text-ink-soft">
+                {MARKET_PRICES.map((m) => (
+                  <tr key={m.id}>
+                    <th scope="row" className="py-3 pr-4 font-medium text-ink">{m.label}</th>
+                    <td className="py-3 pr-4">{m.range}</td>
+                    <td className="py-3">{m.note}</td>
+                  </tr>
+                ))}
+                <tr className="bg-sage-soft/50">
+                  <th scope="row" className="py-3 pr-4 font-medium text-ink">Sindy: hand-painted oil dog portrait</th>
+                  <td className="py-3 pr-4">From {formatPrice(LOWEST_PRICE)}</td>
+                  <td className="py-3">A one-of-a-kind oil painting, with a sketch approved first.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-ink-soft">
+            For the full breakdown, see our guide:{" "}
+            <Link
+              href="/guides/pet-portrait-prices-uk"
+              className="underline decoration-sage underline-offset-4 hover:text-sage-deep"
+            >
+              how much do pet portraits cost in the UK?
+            </Link>
+          </p>
         </section>
 
         <section className="mt-12" aria-labelledby="rush-heading">
@@ -76,14 +151,21 @@ export default function PricingPage() {
           <p className="text-ink-soft">
             There isn&apos;t a separate multi-pet price list: the cost
             depends on the size you choose, and Sindy will advise on the
-            best size and price for your photos. See our guide to{" "}
+            best size and price for your photos. See our{" "}
+            <Link
+              href="/multi-pet-dog-portraits"
+              className="underline decoration-sage underline-offset-4 hover:text-sage-deep"
+            >
+              multi-pet portraits
+            </Link>{" "}
+            page, or our guide to{" "}
             <Link
               href="/guides/photographing-multiple-dogs-for-a-portrait"
               className="underline decoration-sage underline-offset-4 hover:text-sage-deep"
             >
               photographing multiple dogs together
-            </Link>{" "}
-            to get started.
+            </Link>
+            .
           </p>
         </section>
 

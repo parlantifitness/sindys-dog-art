@@ -8,19 +8,20 @@ import {
   SHIPPING,
   priceSummary,
 } from "@/lib/policies";
+import { MARKET_PRICES } from "@/lib/pricing";
 import { money } from "./shared";
 
 const TODAY = "2026-11-23";
 
 export const guide: Guide = {
   slug: "pet-portrait-prices-uk",
-  title: "Pet portrait prices in the UK",
-  metaTitle: "Pet Portrait Prices UK",
+  title: "How much do pet portraits cost in the UK?",
+  metaTitle: "How Much Do Pet Portraits Cost in the UK?",
   description:
     "What pet portraits typically cost in the UK by medium and size, what changes the price, and Sindy's own from-prices for a hand-painted oil dog portrait.",
-  quickAnswer: `UK pet portrait prices vary widely by medium: roughly £40–£120 for a digital file, £100–£550 for an original drawing, and £300–£1,200+ for an original oil, acrylic or watercolour painting. Size, number of pets, background detail and framing all affect the final price. Sindy's hand-painted oil dog portraits start from ${money(LOWEST_PRICE)}.`,
+  quickAnswer: `UK pet portrait prices vary widely by medium: roughly ${MARKET_PRICES[0].range} for a digital file, ${MARKET_PRICES[2].range} for an original drawing, and ${MARKET_PRICES[3].range} for an original oil, acrylic or watercolour painting. Size, number of pets, background detail and framing all affect the final price. Sindy's hand-painted oil dog portraits start from ${money(LOWEST_PRICE)}.`,
   published: TODAY,
-  updated: TODAY,
+  updated: "2026-12-24",
   status: "published",
   related: [
     "how-much-does-a-custom-oil-dog-portrait-cost",
@@ -36,10 +37,7 @@ export const guide: Guide = {
           "Pet portrait prices in the UK vary a great deal, mostly because “pet portrait” covers very different kinds of artwork. As a rough guide to the wider market:"
         ),
         ul(
-          "**Digital portrait file:** roughly £40–£120. A high-resolution digital file, usually drawn on a tablet, that you arrange to have printed yourself.",
-          "**Printed canvas or framed print:** roughly £80–£200. A physical reproduction printed from a digital design, rather than an original piece.",
-          "**Original drawing** (pencil, pastel or charcoal): roughly £100–£550. A one-of-a-kind hand-drawn piece on paper, usually sent unframed.",
-          "**Original painting** (oil, acrylic or watercolour): roughly £300–£1,200+. A traditional hand-painted piece on canvas or fine art paper, and generally the most time-consuming to produce."
+          ...MARKET_PRICES.map((m) => `**${m.label}:** roughly ${m.range}. ${m.note}`)
         ),
         p(
           "These are general UK market ranges, not quotes from any particular artist, and they move around depending on the individual and the commission."

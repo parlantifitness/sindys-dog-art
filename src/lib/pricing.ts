@@ -54,3 +54,11 @@ export const BUDGET_RANGES = [
 export function formatPrice(pounds: number): string {
   return `£${pounds}`;
 }
+
+/** General UK market ranges by type of pet portrait (not quotes from any artist). Used by /pricing and the UK prices guide. */
+export const MARKET_PRICES = [
+  { id: "digital", label: "Digital portrait file", range: "£40–£120", note: "Drawn on a tablet; you arrange any printing yourself." },
+  { id: "print", label: "Printed canvas or framed print", range: "£80–£200", note: "A reproduction printed from a digital design." },
+  { id: "drawing", label: "Original drawing (pencil, pastel, charcoal)", range: "£100–£550", note: "One-of-a-kind, on paper, usually unframed." },
+  { id: "painting", label: "Original painting (oil, acrylic, watercolour)", range: "£300–£1,200+", note: "Hand-painted on canvas or fine art paper; the most time-consuming." },
+] as const;

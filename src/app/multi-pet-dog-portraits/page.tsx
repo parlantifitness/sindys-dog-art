@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 import { COMMISSION_HREF, COMMISSION_LABEL } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Multi-Pet Dog Portraits",
+  title: "Multi-Pet Portraits: Dogs Painted Together",
   description: `Two or more dogs painted together in one hand-painted oil portrait. Prices from ${formatPrice(LOWEST_PRICE)}, painted from your photos, UK shipping.`,
   path: "/multi-pet-dog-portraits",
 });
